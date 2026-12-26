@@ -1,79 +1,137 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
 <title>MMI AI - Your Intelligence</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d19;color:#f5f7ff;font-family:Arial,sans-serif}
-header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202b40}
-.logo{font-size:25px;font-weight:800;color:#8ab4ff}
-nav a{color:#b8c4d8;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:75px 18px 30px}
-.tag{color:#8ab4ff;font-size:13px;letter-spacing:2px}
-h1{font-size:clamp(38px,7vw,66px);margin:20px 0}
+header{height:68px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26334a}
+.logo{font-size:25px;font-weight:bold;color:#8ab4ff}
+nav a{color:#c4cde0;text-decoration:none;margin-left:18px}
+.hero{text-align:center;padding:55px 16px 25px}
+.tag{color:#8ab4ff;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,7vw,62px);margin:20px 0}
 h1 span{color:#80aaff}
 .sub{color:#aab7cb;line-height:1.7}
-.chat{max-width:720px;margin:35px auto;padding:15px;background:#121d30;border:1px solid #293b59;border-radius:18px}
-textarea{width:100%;height:90px;background:transparent;border:0;outline:0;color:white;font-size:16px;resize:vertical;padding:12px}
-.actions{display:flex;justify-content:space-between;align-items:center}
-select{background:#1b2a40;color:white;border:1px solid #34445d;padding:9px;border-radius:8px}
+.chat{max-width:760px;margin:30px auto;padding:16px;background:#121d30;border:1px solid #293b59;border-radius:18px;text-align:left}
+#messages{min-height:100px;max-height:420px;overflow-y:auto;margin-bottom:15px}
+.msg{padding:12px 14px;margin:10px 0;border-radius:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#243b60;margin-left:12%}
+.bot{background:#1b293e;margin-right:8%}
+textarea{width:100%;height:85px;background:transparent;border:0;outline:0;color:white;font-size:16px;resize:vertical;padding:12px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
 button{background:#6398ff;color:#07111f;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer}
-button:hover{background:#8ab4ff}
+button:disabled{opacity:.5}
+#status{color:#aab7cb;font-size:12px;margin:12px 0 0}
 .features{max-width:850px;margin:55px auto;padding:0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.feature{background:#111c2e;border:1px solid #27364f;border-radius:15px;padding:24px}
-.feature h3{margin:10px 0}
+.feature{background:#111c2e;border:1px solid #27364f;border-radius:15px;padding:22px}
 .feature p{color:#aab7cb;font-size:14px;line-height:1.6}
 footer{text-align:center;padding:35px;color:#71819c;font-size:13px}
-@media(max-width:500px){nav a{margin-left:9px;font-size:12px}.features{grid-template-columns:1fr}.hero{padding-top:55px}}
+@media(max-width:500px){.features{grid-template-columns:1fr}.hero{padding-top:40px}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">✦ MMI AI</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#features">Features</a>
-</nav>
+<nav><a href="#home">Home</a><a href="#features">Features</a></nav>
 </header>
+
 <main id="home">
 <section class="hero">
 <div class="tag">YOUR INTELLIGENCE. YOUR AI.</div>
 <h1>Meet <span>MMI AI</span></h1>
-<p class="sub">Your personal AI platform for creativity,<br>conversation and intelligent assistance.</p>
+<p class="sub">Your personal AI assistant.<br>Ask anything. Get intelligent answers.</p>
+
 <div class="chat">
-<textarea id="prompt" placeholder="Ask MMI AI anything..."></textarea>
-<div class="actions">
-<select id="mode">
-<option>AI Chat</option>
-<option>AI Voice</option>
-<option>AI Image</option>
-<option>AI Video</option>
-</select>
-<button onclick="sendPrompt()">Get Started ↗</button>
+<div id="messages">
+<div class="msg bot">আসসালামু আলাইকুম! আমি MMI AI। আপনাকে কীভাবে সাহায্য করতে পারি?</div>
 </div>
-<p id="message" style="color:#aab7cb;font-size:12px"></p>
+
+<textarea id="prompt" maxlength="4000"
+placeholder="MMI AI-কে কিছু জিজ্ঞাসা করুন..."></textarea>
+
+<div class="actions">
+<span style="font-size:12px;color:#aab7cb">MMI AI Chat</span>
+<button id="send" onclick="sendMessage()">Send ↗</button>
+</div>
+<p id="status">AI প্রস্তুত</p>
 </div>
 </section>
+
 <section class="features" id="features">
-<div class="feature"><h3>✦ AI Chat</h3><p>Talk, ask questions and explore ideas with AI.</p></div>
-<div class="feature"><h3>♫ AI Voice</h3><p>Create speech from your text.</p></div>
-<div class="feature"><h3>▧ AI Image</h3><p>Turn creative prompts into images.</p></div>
-<div class="feature"><h3>▶ AI Video</h3><p>Explore AI-powered video creation.</p></div>
+<div class="feature"><h3>✦ AI Chat</h3><p>বাংলা ও ইংরেজিতে AI-এর সঙ্গে কথা বলুন।</p></div>
+<div class="feature"><h3>♫ AI Voice</h3><p>লেখা থেকে কণ্ঠ তৈরি করার সুবিধা আসছে।</p></div>
+<div class="feature"><h3>▧ AI Image</h3><p>AI দিয়ে ছবি তৈরির সুবিধা আসছে।</p></div>
+<div class="feature"><h3>▶ AI Video</h3><p>AI ভিডিও তৈরির সুবিধা আসছে।</p></div>
 </section>
 </main>
+
 <footer>© 2026 MMI AI. All rights reserved.</footer>
+
 <script>
-function sendPrompt(){
-const p=document.getElementById('prompt').value.trim();
-const m=document.getElementById('mode').value;
-const out=document.getElementById('message');
-if(!p){out.textContent="Please enter your prompt first.";return;}
-out.textContent="MMI AI "+m+" will be connected to the AI server in the next stage.";
+const API = "https://mmi-ai-api.mdmominulislam5600.workers.dev/v1/chat";
+const history = [];
+
+const input = document.getElementById("prompt");
+const messages = document.getElementById("messages");
+const statusText = document.getElementById("status");
+const sendButton = document.getElementById("send");
+
+function addMessage(role, text) {
+  const div = document.createElement("div");
+  div.className = "msg " + (role === "user" ? "user" : "bot");
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
 }
+
+async function sendMessage() {
+  const text = input.value.trim();
+  if (!text || sendButton.disabled) return;
+
+  history.push({role:"user", content:text});
+  addMessage("user",text);
+  input.value = "";
+  sendButton.disabled = true;
+  statusText.textContent = "MMI AI উত্তর তৈরি করছে...";
+
+  try {
+    const response = await fetch(API,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:history})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "AI request failed");
+    }
+
+    history.push({role:"assistant",content:data.reply});
+    addMessage("assistant",data.reply);
+    statusText.textContent = "MMI AI প্রস্তুত";
+
+  } catch(error) {
+    history.pop();
+    addMessage("assistant","দুঃখিত, এই মুহূর্তে উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।");
+    statusText.textContent = "সংযোগ সমস্যা: " + error.message;
+  } finally {
+    sendButton.disabled = false;
+    input.focus();
+  }
+}
+
+input.addEventListener("keydown",event=>{
+  if(event.key==="Enter" && !event.shiftKey){
+    event.preventDefault();
+    sendMessage();
+  }
+});
 </script>
 </body>
 </html>
